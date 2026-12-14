@@ -4,3 +4,8 @@ GET {{LibraryManagement.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{LibraryManagement.Api_HostAddress}}/api/categories
+Accept: application/json
+
+###

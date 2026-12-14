@@ -1,0 +1,22 @@
+using System;
+using Riok.Mapperly.Abstractions;
+using LibraryManagement.Api.DTOs.Authors;
+using LibraryManagement.Api.Entities;
+
+namespace LibraryManagement.Api.Mapping;
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class AuthorMappers
+{
+    public partial ReadAuthorDetailDto ToReadDetailDto(Author source);
+    public partial ReadAuthorDto ToReadDto(Author source);
+
+    [MapperIgnoreTarget(nameof(Author.Id))]
+    [MapperIgnoreTarget(nameof(Author.Books))]
+    public partial Author ToEntity(CreateAuthorDto source);
+
+    [MapperIgnoreTarget(nameof(Author.Id))]
+    [MapperIgnoreTarget(nameof(Author.Books))]
+    public partial void UpdateEntity(UpdateAuthorDto source, Author target);
+
+}
